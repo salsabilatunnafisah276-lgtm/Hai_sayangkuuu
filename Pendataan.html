@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendataan Santri Baru</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="header">
+        <img src="lubri.jpg" alt="Logo PPA Lubangsa Putri" class="logo">
+
+        <h1>PENDAFTARAN SANTRI BARU</h1>
+
+        <h2>PPA LUBANGSA PUTRI</h2>
+
+        <p>Tahun Ajaran 2026/2027</p>
+    </div>
+
+    <form id="formSantri">
+
+        <div class="form-group">
+            <label>Tahun Masuk</label>
+            <input type="number" id="tahunMasuk" value="2026" required>
+        </div>
+
+        <div class="form-group">
+            <label>NIK</label>
+            <input type="text" id="nik" required>
+        </div>
+
+        <div class="form-group">
+            <label>Nama Santri</label>
+            <input type="text" id="nama" required>
+        </div>
+
+        <div class="form-group">
+            <label>Jenis Kelamin</label>
+            <input type="text" id="jk" value="Perempuan">
+        </div>
+
+        <div class="form-group">
+            <label>Tempat, Tanggal Lahir</label>
+            <input type="text" id="ttl" required>
+        </div>
+
+        <div class="form-group">
+            <label>Asal Sekolah</label>
+            <input type="text" id="asalSekolah" required>
+        </div>
+
+        <div class="form-group">
+            <label>Jenjang</label>
+            <select id="jurusan" required>
+                <option value="">Pilih Jenjang</option>
+                <option>SLTP</option>
+                <option>SLTA</option>
+                <option>PT</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Nama Wali</label>
+            <input type="text" id="namaWali" required>
+        </div>
+
+        <div class="form-group">
+            <label>Alamat Wali</label>
+            <textarea id="alamatWali" rows="3" required></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Alamat Santri</label>
+            <textarea id="alamatSantri" rows="3" required></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>No HP Wali</label>
+            <input type="text" id="hp" required>
+        </div>
+
+        <button type="submit">Simpan Data Santri</button>
+
+    </form>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>No Pendaftaran</th>
+                    <th>Tahun Masuk</th>
+                    <th>NIK</th>
+                    <th>Nama Santri</th>
+                    <th>JK</th>
+                    <th>TTL</th>
+                    <th>Asal Sekolah</th>
+                    <th>Jurusan</th>
+                    <th>Nama Wali</th>
+                    <th>Alamat Wali</th>
+                    <th>Alamat Santri</th>
+                    <th>No HP</th>
+                </tr>
+            </thead>
+
+            <tbody id="dataSantri"></tbody>
+        </table>
+    </div>
+
+    </div>
+
+    <script>
+        let nomor = 1;
+
+        document.getElementById("formSantri").addEventListener("submit", function (e) {
+
+            e.preventDefault();
+
+            let tahunMasuk = document.getElementById("tahunMasuk").value;
+            let nik = document.getElementById("nik").value;
+            let nama = document.getElementById("nama").value;
+            let jk = document.getElementById("jk").value;
+            let ttl = document.getElementById("ttl").value;
+            let asalSekolah = document.getElementById("asalSekolah").value;
+            let jurusan = document.getElementById("jurusan").value;
+            let namaWali = document.getElementById("namaWali").value;
+            let alamatWali = document.getElementById("alamatWali").value;
+            let alamatSantri = document.getElementById("alamatSantri").value;
+            let hp = document.getElementById("hp").value;
+
+            let noPendaftaran =
+                "PSB-" +
+                tahunMasuk +
+                "-" +
+                String(nomor).padStart(4, "0");
+
+            let tabel = document.getElementById("dataSantri");
+
+            tabel.innerHTML += `
+    <tr>
+        <td>${nomor}</td>
+        <td>${noPendaftaran}</td>
+        <td>${tahunMasuk}</td>
+        <td>${nik}</td>
+        <td>${nama}</td>
+        <td>${jk}</td>
+        <td>${ttl}</td>
+        <td>${asalSekolah}</td>
+        <td>${jurusan}</td>
+        <td>${namaWali}</td>
+        <td>${alamatWali}</td>
+        <td>${alamatSantri}</td>
+        <td>${hp}</td>
+    </tr>
+    `;
+
+            nomor++;
+            document.getElementById("formSantri").reset();
+        });
+    </script>
+
+</body>
+
+</html>
